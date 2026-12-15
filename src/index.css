@@ -232,6 +232,49 @@ canvas.simulacao {
 
 .resultado--destaque dd { color: var(--accent); font-size: 1.5rem; }
 
+/* ---- Quiz de fórmulas ---- */
+.quiz-placar { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin: 1rem 0; }
+.quiz-cartao {
+  border: 1px solid var(--border);
+  background: var(--painel);
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+.quiz-categoria {
+  color: var(--muted); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+}
+.quiz-titulo { font-family: var(--titulo); font-size: clamp(1.5rem, 3vw, 2.1rem); margin: .45rem 0 .3rem; }
+.quiz-desc { color: var(--muted); max-width: 38rem; }
+.quiz-valores {
+  list-style: none; margin: 1rem 0; padding: 0;
+  display: flex; flex-direction: column; gap: .35rem;
+  font-family: ui-monospace, Consolas, monospace; font-size: .9rem;
+}
+.quiz-pergunta-texto { font-size: 1.05rem; margin-bottom: 1rem; }
+.quiz-opcoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem; }
+.quiz-opcao {
+  background: #000; border: 1px solid var(--border); color: var(--texto);
+  font: 500 1rem var(--corpo); padding: .85rem 1rem; cursor: pointer;
+  display: flex; align-items: center; gap: .6rem; text-align: left;
+  transition: border-color .2s, background .2s;
+}
+.quiz-opcao:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-opcao:disabled { cursor: default; opacity: .92; }
+.quiz-opcao-letra {
+  flex: none; width: 1.6rem; height: 1.6rem; border: 1px solid var(--border);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: ui-monospace, Consolas, monospace; font-size: .8rem; color: var(--accent);
+}
+.quiz-opcao--correta { background: var(--accent); border-color: var(--accent); color: #000; }
+.quiz-opcao--correta .quiz-opcao-letra { border-color: #000; color: #000; }
+.quiz-opcao--errada { border-color: #ff5d6c; color: #ff8a94; background: rgba(255, 93, 108, .08); }
+.quiz-feedback {
+  margin-top: 1.2rem; border: 1px solid var(--border); padding: 1rem 1.1rem;
+  display: flex; flex-direction: column; gap: .6rem; align-items: flex-start;
+}
+.quiz-feedback--ok { border-color: var(--accent); }
+.quiz-feedback--erro { border-color: rgba(255, 93, 108, .6); }
+.quiz-explicacao { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
 @media (max-width: 900px) {
   .layout-simulador { grid-template-columns: 1fr; }
 }

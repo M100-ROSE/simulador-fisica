@@ -16,11 +16,13 @@ export interface TempoSimulacao {
  * Ao mudar de parâmetros, quem chama deve chamar reiniciar() para
  * a animação reconstruir a trajetória do novo cenário.
  */
-export function usarTempo(duracao: number): TempoSimulacao {
+export function useTempo(duracao: number): TempoSimulacao {
   const [t, setT] = useState(0)
   const [tocando, setTocando] = useState(false)
   const duracaoRef = useRef(duracao)
-  duracaoRef.current = duracao
+  useEffect(() => {
+    duracaoRef.current = duracao
+  }, [duracao])
 
   useEffect(() => {
     if (!tocando) return

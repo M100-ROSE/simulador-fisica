@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { usarTempo } from '../hooks/usarTempo'
+import { useTempo } from '../hooks/usarTempo'
 import {
   alcanceProjetil,
   alturaMaximaProjetil,
@@ -23,7 +23,7 @@ export function SimuladorProjetil() {
     gravidade: 9.81,
   })
   const duracao = tempoVooProjetil(params)
-  const { t, tocando, terminou, alternar, reiniciar } = usarTempo(duracao)
+  const { t, tocando, terminou, alternar, reiniciar } = useTempo(duracao)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   const atualizar = (parcial: Partial<ProjetilParams>) => {

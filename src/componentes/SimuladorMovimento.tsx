@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { usarTempo } from '../hooks/usarTempo'
+import { useTempo } from '../hooks/usarTempo'
 import {
   formatar,
   limitar,
@@ -44,7 +44,7 @@ export function SimuladorMovimento() {
     aceleracao: 0,
   })
   const duracao = duracaoMovimento(params)
-  const { t, tocando, terminou, alternar, reiniciar } = usarTempo(duracao)
+  const { t, tocando, terminou, alternar, reiniciar } = useTempo(duracao)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   const atualizar = (parcial: Partial<MovimentoParams>) => {
