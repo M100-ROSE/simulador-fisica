@@ -181,6 +181,57 @@ canvas.simulacao {
 .rodape { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
 .rodape code { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; }
 
+/* explorador de fórmulas */
+.controle .campo-texto {
+  width: 100%;
+  background: #000;
+  color: var(--texto);
+  border: 1px solid var(--border);
+  font: 300 .95rem var(--corpo);
+  padding: .55rem .7rem;
+  box-sizing: border-box;
+}
+.controle .campo-texto:focus { border-color: var(--accent); }
+
+.formula-lista {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-bottom: 1.3rem;
+  padding-right: .25rem;
+}
+.formula-item {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--texto);
+  font: 300 .9rem var(--corpo);
+  text-align: left;
+  padding: .55rem .75rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  transition: border-color .3s, color .3s;
+}
+.formula-item:hover { border-color: var(--accent); }
+.formula-item--ativo { background: var(--accent); border-color: var(--accent); color: #000; }
+.formula-item__meta { color: var(--muted); font-size: .75rem; }
+.formula-item--ativo .formula-item__meta { color: #3a3300; }
+.formula-vazia { color: var(--muted); font-size: .9rem; }
+
+.substituicao {
+  margin-top: .8rem;
+  color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .78rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.resultado--destaque dd { color: var(--accent); font-size: 1.5rem; }
+
 @media (max-width: 900px) {
   .layout-simulador { grid-template-columns: 1fr; }
 }

@@ -1,14 +1,17 @@
 import { useState } from 'react'
+import { SimuladorExplorador } from './componentes/SimuladorExplorador'
 import { SimuladorMovimento } from './componentes/SimuladorMovimento'
 import { SimuladorProjetil } from './componentes/SimuladorProjetil'
 import { SimuladorQuedaLivre } from './componentes/SimuladorQuedaLivre'
+import { FORMULAS } from './lib/formulas'
 
-type SimuladorId = 'queda' | 'movimento' | 'projetil'
+type SimuladorId = 'queda' | 'movimento' | 'projetil' | 'explorar'
 
 const SIMULADORES: { id: SimuladorId; rotulo: string }[] = [
   { id: 'queda', rotulo: 'Queda livre' },
   { id: 'movimento', rotulo: 'MRU / MUV' },
   { id: 'projetil', rotulo: 'Projétil' },
+  { id: 'explorar', rotulo: `Explorar ${FORMULAS.length} fórmulas` },
 ]
 
 const TECNOLOGIAS = ['React', 'TypeScript', 'Vite', 'Vitest', 'Canvas']
@@ -22,8 +25,9 @@ export default function App() {
         <p className="marca">M-1000 · Laboratório</p>
         <h1>Laboratório de Física</h1>
         <p className="subtitulo">
-          Simuladores interativos de cinemática para visualizar, testar e entender as fórmulas —
-          do MRU/MUV à parábola do projétil, sem sair do navegador.
+          Simuladores interativos para visualizar, testar e entender as fórmulas —
+          do MRU/MUV à parábola do projétil, mais um explorador com {FORMULAS.length} fórmulas
+          de dinâmica, energia, ondas, eletricidade e muito mais, sem sair do navegador.
         </p>
         <ul className="chips" aria-label="Tecnologias utilizadas">
           {TECNOLOGIAS.map((tech) => (
@@ -63,6 +67,11 @@ export default function App() {
         {ativo === 'projetil' && (
           <div role="tabpanel" id="painel-projetil" aria-labelledby="aba-projetil">
             <SimuladorProjetil />
+          </div>
+        )}
+        {ativo === 'explorar' && (
+          <div role="tabpanel" id="painel-explorar" aria-labelledby="aba-explorar">
+            <SimuladorExplorador />
           </div>
         )}
       </main>
