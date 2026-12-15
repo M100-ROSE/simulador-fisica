@@ -1,0 +1,46 @@
+# Laboratório de Física — M-1000
+
+Simuladores interativos de cinemática feitos com **React + TypeScript + Vite**, parte do portfólio de [Kaike Guerlinguer (@M100-ROSE)](https://github.com/M100-ROSE). Depois de remover a seção estática de “Cosmos” do site M-1000, o estudo de física ganhou um laboratório próprio — onde dá para mexer nos parâmetros e ver as fórmulas acontecerem.
+
+## Simuladores
+
+1. **Queda livre** — altura inicial, velocidade inicial e gravidade por planeta (Terra, Lua, Marte, Júpiter), com rastro, seta de velocidade e régua de alturas.
+2. **Movimento retilíneo (MRU/MUV)** — carrinho em uma trilha de 100 m; com `a = 0` é MRU, com aceleração vira MUV (o tipo é indicado em tempo real).
+3. **Lançamento de projétil** — velocidade, ângulo e gravidade, com trajetória parabólica tracejada, altura máxima e alcance marcados.
+
+Cada simulador mostra as fórmulas utilizadas e um painel de resultados ao vivo (posição, velocidade, tempo de voo, alcance...).
+
+## Tecnologias
+
+- **React + TypeScript** (front-end)
+- **Vite** (dev server e build; `base: './'` para funcionar no GitHub Pages e no Render)
+- **Canvas 2D** (animações via `requestAnimationFrame`)
+- **Vitest** (testes das fórmulas)
+- **GitHub Actions** (testes + build + deploy no GitHub Pages a cada push na `main`)
+
+As fórmulas ficam isoladas em `src/lib/fisica.ts` como funções puras — é o que permite testá-las sem montar a interface.
+
+## Como rodar
+
+```bash
+npm install
+npm run dev     # desenvolvimento
+npm test        # testes das fórmulas (Vitest)
+npm run build   # build de produção em dist/
+```
+
+## Estrutura
+
+```
+src/
+  lib/fisica.ts            # fórmulas puras (queda livre, MRU/MUV, projétil)
+  lib/fisica.test.ts       # testes Vitest
+  hooks/usarTempo.ts       # relógio da animação (requestAnimationFrame)
+  componentes/
+    Controles.tsx          # slider, seletor de gravidade e botões
+    SimuladorQuedaLivre.tsx
+    SimuladorMovimento.tsx
+    SimuladorProjetil.tsx
+  App.tsx                  # casca com abas entre simuladores
+  index.css                # tema (preto + amarelo, mesmo do portfólio M-1000)
+```
