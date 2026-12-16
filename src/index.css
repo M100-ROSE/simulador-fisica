@@ -163,6 +163,14 @@ canvas.simulacao {
   border: 1px solid var(--border);
 }
 
+/* pêndulo: canvas interativo (arrastar/clicar) e grupos de botões compactos */
+.simulacao--interativa { cursor: grab; touch-action: none; }
+.simulacao--arrastando { cursor: grabbing; }
+.botoes--compacto { margin: 0 0 1.3rem; }
+.controle .botoes--compacto { margin-bottom: 0; }
+.botoes--compacto .botao { padding: .35rem .65rem; font-size: .82rem; }
+.dica-canvas { color: var(--muted); font-size: .85rem; margin-top: .6rem; max-width: 42rem; }
+
 .resultados {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

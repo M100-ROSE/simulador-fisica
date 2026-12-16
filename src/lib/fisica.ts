@@ -108,3 +108,119 @@ export function posicaoProjetil(p: ProjetilParams, t: number): { x: number; y: n
     y: p.velocidade * Math.sin(angulo) * t - 0.5 * p.gravidade * t * t,
   };
 }
+
+/* ---------------- Pêndulo simples ----------------
+   θ = ângulo a partir da vertical (ponto mais baixo), em radianos;
+   ω = velocidade angular dθ/dt, em rad/s.
+   Equação do movimento: θ¨ = −(g/L)·sen θ  (sem atrito).
+   Massa (bobina) entra só nas energias — o período não depende dela. */
+
+export interface PenduloParams {
+  comprimento: number;
+  gravidade: number;
+  massa: number;
+}
+
+export interface EstadoPendulo {
+  angulo: number;
+  velocidadeAngular: number;
+}
+
+/** Período teórico T = 2π·√(L/g) — aproximação de pequenos ângulos (sen θ ≈ θ). */
+export function periodoTeorico(comprimento: number, gravidade: number): number {
+  if (!(comprimento > 0) || !(gravidade > 0)) return Number.NaN;
+  return 2 * Math.PI * Math.sqrt(comprimento / gravidade);
+}
+
+export function aceleracaoAngularPendulo(
+  estado: Pick<EstadoPendulo, 'angulo'>,
+  p: Pick<PenduloParams, 'comprimento' | 'gravidade'>,
+): number {
+  return -(p.gravidade / p.comprimento) * Math.sin(estado.angulo);
+}
+
+/**
+ * Um passo de integração (Runge–Kutta 4) com dt fixo.
+ * Retorna um estado novo — não muta o recebido.
+ */
+export function passoPendulo(
+  estado: EstadoPendulo,
+  p: Pick<PenduloParams, 'comprimento' | 'gravidade'>,
+  dt: number,
+): EstadoPendulo {
+  const derivar = (s: EstadoPendulo): EstadoPendulo => ({
+    angulo: s.velocidadeAngular,
+    velocidadeAngular: aceleracaoAngularPendulo(s, p),
+  });
+  const somar = (s: EstadoPendulo, d: EstadoPendulo, escala: number): EstadoPendulo => ({
+    angulo: s.angulo + d.angulo * escala,
+    velocidadeAngular: s.velocidadeAngular + d.velocidadeAngular * escala,
+  });
+
+  const k1 = derivar(estado);
+  const k2 = derivar(somar(estado, k1, dt / 2));
+  const k3 = derivar(somar(estado, k2, dt / 2));
+  const k4 = derivar(somar(estado, k3, dt));
+
+  return {
+    angulo: estado.angulo + (dt / 6) * (k1.angulo + 2 * k2.angulo + 2 * k3.angulo + k4.angulo),
+    velocidadeAngular:
+      estado.velocidadeAngular +
+      (dt / 6) * (k1.velocidadeAngular + 2 * k2.velocidadeAngular + 2 * k3.velocidadeAngular + k4.velocidadeAngular),
+  };
+}
+
+/** Velocidade tangencial da bobina: v = L·ω (sinal segue o sentido do movimento). */
+export function velocidadeLinearPendulo(estado: EstadoPendulo, p: PenduloParams): number {
+  return p.comprimento * estado.velocidadeAngular;
+}
+
+/** Energia cinética: Ec = ½·m·(L·ω)². */
+export function energiaCineticaPendulo(estado: EstadoPendulo, p: PenduloParams): number {
+  const v = velocidadeLinearPendulo(estado, p);
+  return 0.5 * p.massa * v * v;
+}
+
+/** Energia potencial: Ep = m·g·L·(1 − cos θ), com zero no ponto mais baixo (θ = 0). */
+export function energiaPotencialPendulo(estado: Pick<EstadoPendulo, 'angulo'>, p: PenduloParams): number {
+  return p.massa * p.gravidade * p.comprimento * (1 - Math.cos(estado.angulo));
+}
+
+/** Energia mecânica total E = Ec + Ep (constante na simulação sem atrito). */
+export function energiaMecanicaPendulo(estado: EstadoPendulo, p: PenduloParams): number {
+  return energiaCineticaPendulo(estado, p) + energiaPotencialPendulo(estado, p);
+}
+
+/**
+ * Período medido na simulação: intervalo entre duas passagens consecutivas
+ * pelo ponto mais baixo (θ = 0) no MESMO sentido (θ cruzando de + para −),
+ * com interpolação linear do instante da travessia entre dois passos.
+ * Retorna null se não houver duas travessias dentro de `tempoMaximo`.
+ */
+export function periodoMedidoPendulo(
+  estadoInicial: EstadoPendulo,
+  p: Pick<PenduloParams, 'comprimento' | 'gravidade'>,
+  dt = 1 / 480,
+  tempoMaximo = 60,
+): number | null {
+  let estado = estadoInicial;
+  let tempo = 0;
+  let primeiraTravessia: number | null = null;
+  const passosMaximos = Math.ceil(tempoMaximo / dt);
+
+  for (let i = 0; i < passosMaximos; i++) {
+    const anterior = estado;
+    estado = passoPendulo(estado, p, dt);
+    if (anterior.angulo > 0 && estado.angulo <= 0) {
+      const fracao = anterior.angulo / (anterior.angulo - estado.angulo);
+      const travessia = tempo + fracao * dt;
+      if (primeiraTravessia === null) {
+        primeiraTravessia = travessia;
+      } else {
+        return travessia - primeiraTravessia;
+      }
+    }
+    tempo += dt;
+  }
+  return null;
+}

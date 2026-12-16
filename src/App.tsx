@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import { SimuladorExplorador } from './componentes/SimuladorExplorador'
 import { SimuladorMovimento } from './componentes/SimuladorMovimento'
+import { SimuladorPendulo } from './componentes/SimuladorPendulo'
 import { SimuladorProjetil } from './componentes/SimuladorProjetil'
 import { SimuladorQuiz } from './componentes/SimuladorQuiz'
 import { SimuladorQuedaLivre } from './componentes/SimuladorQuedaLivre'
 import { FORMULAS } from './lib/formulas'
 
-type SimuladorId = 'queda' | 'movimento' | 'projetil' | 'explorar' | 'quiz'
+type SimuladorId = 'queda' | 'movimento' | 'projetil' | 'pendulo' | 'explorar' | 'quiz'
 
 const SIMULADORES: { id: SimuladorId; rotulo: string }[] = [
   { id: 'queda', rotulo: 'Queda livre' },
   { id: 'movimento', rotulo: 'MRU / MUV' },
   { id: 'projetil', rotulo: 'Projétil' },
+  { id: 'pendulo', rotulo: 'Pêndulo' },
   { id: 'explorar', rotulo: `Explorar ${FORMULAS.length} fórmulas` },
   { id: 'quiz', rotulo: 'Quiz 🏆' },
 ]
@@ -28,7 +30,7 @@ export default function App() {
         <h1>Laboratório de Física</h1>
         <p className="subtitulo">
           Simuladores interativos para visualizar, testar e entender as fórmulas —
-          do MRU/MUV à parábola do projétil, mais um explorador com {FORMULAS.length} fórmulas
+          do MRU/MUV à parábola do projétil e à oscilação do pêndulo, mais um explorador com {FORMULAS.length} fórmulas
           de dinâmica, energia, ondas, eletricidade e um quiz para treinar — sem sair do navegador.
         </p>
         <ul className="chips" aria-label="Tecnologias utilizadas">
@@ -69,6 +71,11 @@ export default function App() {
         {ativo === 'projetil' && (
           <div role="tabpanel" id="painel-projetil" aria-labelledby="aba-projetil">
             <SimuladorProjetil />
+          </div>
+        )}
+        {ativo === 'pendulo' && (
+          <div role="tabpanel" id="painel-pendulo" aria-labelledby="aba-pendulo">
+            <SimuladorPendulo />
           </div>
         )}
         {ativo === 'explorar' && (
